@@ -39,7 +39,7 @@ def create_synthetic_map() -> nx.Graph:
             distance_m=distance,
             travel_time_s=travel_time,
         )
-
+        
     return road_map
 
 

@@ -15,6 +15,15 @@ app = FastAPI(
     version="0.1.0",
 )
 
+@app.get("/")
+def home():
+    return {
+        "project": "RESCUE-AI",
+        "message": "Emergency Response Coordination API",
+        "status": "running",
+        "documentation": "/docs"
+    }
+
 route_agent = RouteAgent()
 resource_agent = ResourceSearchAgent()
 

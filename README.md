@@ -105,6 +105,7 @@ The Route Agent calculates the fastest route between two intersections using Dij
 }
 ```
 
+
 #### 2. Resource Search Agent
 
 The Resource Search Agent identifies and ranks suitable emergency resources.
@@ -364,7 +365,6 @@ Request:
   "required_capabilities": ["ALS"]
 }
 ```
-
 ### 4. Hospital Search
 
 ```http

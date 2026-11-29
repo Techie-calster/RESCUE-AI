@@ -168,8 +168,6 @@ class ResourceSearchAgent:
         return candidates
 
 
-
-
 if __name__ == "__main__":
     agent = ResourceSearchAgent()
 
