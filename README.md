@@ -136,8 +136,8 @@ Instead of downloading real-world map data, the project creates fictional inters
 
 The synthetic map contains:
 
-- 6 intersections.
-- 8 roads.
+- 8 intersections (6 core + 2 outlying).
+- 10 roads.
 - Distance information for each road.
 - Estimated travel time for each road.
 
@@ -151,6 +151,10 @@ The synthetic map contains:
 | D | South Junction |
 | E | Hospital Junction |
 | F | West Junction |
+| G | Southern Depot (outlying, ~7.5 km from E by road) |
+| H | Outer Ring Station (outlying, ~14 km from E by road) |
+
+G and H hang off the core network by a single road each, so they create no shortcuts. They exist so the 5 -> 10 -> 15 km search-radius expansion has something to find. Every intersection has a fictional GPS position (`NODE_COORDINATES`), used by `nearest_node()` to map an incident's lat/lon onto the map.
 
 Each intersection represents a graph node, and each road represents an edge.
 
@@ -179,6 +183,10 @@ The prototype includes fictional ambulance records.
 | AMB-102 | B | Available | BLS |
 | AMB-103 | F | Busy | ALS |
 | AMB-104 | D | Available | ALS |
+| AMB-105 | G | Available | ALS |
+| AMB-106 | H | Available | ALS |
+| AMB-107 | C | Available | BLS |
+| AMB-108 | E | Available | BLS |
 
 ### Sample Hospital Data
 
@@ -187,6 +195,8 @@ The prototype includes fictional ambulance records.
 | HOSP-101 | Central Trauma Hospital | E | 5 | Emergency, Trauma |
 | HOSP-102 | Community Hospital | C | 3 | Emergency |
 | HOSP-103 | South Medical Center | D | 0 | Emergency, Trauma |
+| HOSP-104 | Regional Trauma Centre | G | 12 | Emergency, Trauma |
+| HOSP-105 | Riverside Clinic | A | 4 | Emergency |
 
 These records are stored in memory and are used only for prototype testing.
 
@@ -218,11 +228,24 @@ RESCUE-AI/
 │       ├── synthetic_map.py
 │       ├── route_agent.py
 │       ├── resource_search_agent.py
-│       └── api.py
+│       ├── severity_resource_demand.py   # Model 2
+│       ├── api.py
+│       └── coordinator/                  # trained Coordinator + replanning
+│           ├── agent.py, model.py, optimizer.py, simulator.py
+│           ├── features.py, train.py, evaluation.py
+│           ├── adapter.py, replanning.py, demo.py
+│           └── schemas.py
+│
+├── models/
+│   ├── coordinator.joblib            # trained coordinator
+│   └── coordinator_metrics.json
 │
 ├── tests/
 │   ├── test_agents.py
-│   └── test_api.py
+│   ├── test_api.py
+│   ├── test_coordinator.py
+│   ├── test_coordinator_api.py
+│   └── test_replanning.py
 │
 ├── .venv/
 ├── .gitignore
@@ -278,7 +301,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```bash
 python -m pip install --upgrade pip
 
-python -m pip install networkx fastapi uvicorn pytest httpx
+python -m pip install -e . --group dev      # or: uv sync
 ```
 
 ### 6. Run the Synthetic Map
@@ -399,6 +422,33 @@ The combined endpoint returns ambulance candidates, hospital candidates, and a c
 
 No actual dispatch is performed.
 
+### 6. Coordinator Decision (trained model)
+
+`POST /agents/coordinator/decide` - one-shot decision. Give a map node **or** GPS position, plus casualties (or a Model 2 result):
+
+```json
+{"latitude": 28.687149, "longitude": 77.214207,
+ "severe_patients": 1, "non_severe_patients": 2,
+ "fire_reported": false, "traffic_level": 0.3}
+```
+
+### 7. Incidents (several at once) and event-driven replanning
+
+All open incidents share one world: the same ambulances, hospitals and roads. No ambulance or bed is promised twice. If an incident still lacks ambulances, units may be moved from a strictly lower-priority incident (conservative policy; reported and flagged for human review).
+
+- `POST /agents/coordinator/incidents` - open an incident, get the initial plan (same body as above, optional `incident_id`). Response also lists `reallocations` and `other_incidents` that changed.
+- `GET /agents/coordinator/incidents` - all incidents with headline plans.
+- `POST /agents/coordinator/incidents/{id}/events` - report a change, get this incident's updated plan (plus `other_incidents`, `reallocations`).
+- `POST /agents/coordinator/events` - report a change to the shared world (no incident addressed). Only affected incidents replan.
+- `POST /agents/coordinator/incidents/{id}/close` - finish an incident; its ambulances and beds are released and waiting incidents replan.
+- `GET /agents/coordinator/incidents/{id}` - current plan, blocked roads, replan history.
+- `GET /agents/coordinator/incidents/{id}/audit` - the exact plans returned at the time.
+- `GET /agents/coordinator/operations` - who holds which ambulances/beds, blocked roads, database status and any replay warnings.
+
+Event types: `ambulance_unavailable`, `ambulance_available`, `road_blocked`, `road_cleared`, `hospital_full`, `hospital_capacity_changed` (world events) and `casualties_increased`, `fire_detected` (incident events).
+
+**Persistence:** incidents are stored in a SQLite event log (default `data/rescue_ai.sqlite`, override with the `RESCUE_AI_DB` environment variable) and are rebuilt on startup, so they survive restarts. Several server processes can share one database file. See `COORDINATOR.md` for details and limits.
+
 ---
 
 ## 🧪 Testing
@@ -413,7 +463,7 @@ python -m pytest tests -v
 
 Current local testing results:
 
-**13 tests passed successfully.**
+**156 tests passed successfully** (13 original + 143 for the coordinator, replanning, multi-incident operations, persistence and their API).
 
 The tests cover:
 
@@ -430,6 +480,11 @@ The tests cover:
 - Ambulance search API.
 - Hospital search API.
 - Combined emergency recommendation API.
+- Coordinator: optimizer rules, safety guard, fallback, model save/load, feasibility.
+- GPS-to-map-node mapping and out-of-area rejection.
+- Replanning: dependency table, ambulance failure, hospital full, road blocked, casualty increase, fire.
+- Coordinator and incident API endpoints, including error cases.
+- Search-radius expansion, patient splitting, multi-incident contention and reallocation (including a randomized invariant stress test), and SQLite persistence (restart, concurrent OS processes, rollback, fingerprint warnings).
 
 ---
 
@@ -438,13 +493,13 @@ The tests cover:
 The following are planned improvements and are not yet implemented in the current prototype:
 
 - Integration with real-world OpenStreetMap road-network data.
-- Dynamic route recalculation when roads are blocked.
 - Live ambulance GPS tracking.
 - Integration with real ambulance availability databases.
 - Integration with hospital information systems.
 - Real-time hospital bed and emergency department capacity updates.
-- Improved resource allocation across multiple incidents.
-- Coordinator Agent integration.
+- Re-training the coordinator against split-hospital plans and multi-incident contention (they are handled by rules after the learned decision).
+- Snapshots for the event log (replay time grows with its length) and a database suited to multi-machine deployment.
+- Taking beds from lower-priority incidents (only ambulances can be reallocated today).
 - Interactive emergency response map dashboard.
 - Deployment and production infrastructure.
 
