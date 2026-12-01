@@ -1,7 +1,7 @@
 
 import networkx as nx
 
-from src.rescue_ai.synthetic_map import create_synthetic_map
+from .synthetic_map import create_synthetic_map
 
 
 class RouteAgent:
@@ -9,6 +9,29 @@ class RouteAgent:
 
     def __init__(self):
         self.road_map = create_synthetic_map()
+        self._blocked_roads: dict[frozenset, dict] = {}
+
+    def block_road(self, node_a: str, node_b: str) -> None:
+        """Close a road (e.g. after a new obstruction). Routes avoid it."""
+        if not self.road_map.has_edge(node_a, node_b):
+            if frozenset((node_a, node_b)) in self._blocked_roads:
+                return  # already blocked
+            raise ValueError(f"No road between {node_a} and {node_b}.")
+        self._blocked_roads[frozenset((node_a, node_b))] = dict(
+            self.road_map[node_a][node_b]
+        )
+        self.road_map.remove_edge(node_a, node_b)
+
+    def unblock_road(self, node_a: str, node_b: str) -> None:
+        """Re-open a road previously closed with block_road()."""
+        key = frozenset((node_a, node_b))
+        if key not in self._blocked_roads:
+            raise ValueError(f"Road {node_a}-{node_b} is not currently blocked.")
+        self.road_map.add_edge(node_a, node_b, **self._blocked_roads.pop(key))
+
+    @property
+    def blocked_roads(self) -> list[tuple[str, ...]]:
+        return sorted(tuple(sorted(k)) for k in self._blocked_roads)
 
     def calculate_route(self, origin: str, destination: str) -> dict:
         """
