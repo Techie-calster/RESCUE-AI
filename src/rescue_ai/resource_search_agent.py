@@ -270,8 +270,6 @@ class ResourceSearchAgent:
         return {"candidates": candidates, "radius_km": radii[-1],
                 "radii_tried_km": tried, "sufficient": False}
 
-<<<<<<< HEAD
-=======
     def search_ambulances_expanding(
         self,
         incident_location: str,
@@ -311,7 +309,6 @@ class ResourceSearchAgent:
         )
 
 
->>>>>>> d2638b8df3b91fd6b5d3cecc8d0ddfc86e33b08b
 if __name__ == "__main__":
     agent = ResourceSearchAgent()
 

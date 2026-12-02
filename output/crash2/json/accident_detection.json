@@ -1,15 +1,15 @@
 {
     "incident_type": "vehicle_collision",
-    "reported_casualties": 1,
-    "incident_time": "11:06",
+    "reported_casualties": 2,
+    "incident_time": "15:08",
     "location": {
-        "latitude": 28.687149,
-        "longitude": 77.214207,
-        "description": "naar"
+        "latitude": 29.359261,
+        "longitude": 76.970715,
+        "description": "Bhartiya school ,vikas nagar panipat"
     },
     "additional_information": "",
     "image_filename": "crash2.png",
-    "submitted_at": "2026-11-02T11:06:11",
+    "submitted_at": "2026-12-02T15:08:46",
     "image": {
         "filename": "crash2.png",
         "width": 1536,
@@ -17,19 +17,19 @@
     },
     "accident_detection": {
         "detected": true,
-        "confidence": 0.6941,
+        "confidence": 0.6951,
         "threshold": 0.3,
         "bounding_boxes": [
             {
                 "box_id": 1,
                 "class_id": 0,
                 "class_name": "Accident",
-                "confidence": 0.6941,
+                "confidence": 0.6951,
                 "bbox_xyxy": [
-                    1.64,
+                    1.61,
                     0.0,
-                    1529.07,
-                    1016.27
+                    1529.16,
+                    1016.46
                 ]
             }
         ]
@@ -44,22 +44,22 @@
         "people": [
             {
                 "person_id": 1,
-                "confidence": 0.2561,
+                "confidence": 0.3724,
                 "bbox_original_xyxy": [
-                    946,
+                    948,
                     82,
                     1240,
-                    309
+                    305
                 ],
                 "crop_region_original_xyxy": [
-                    923,
-                    64,
+                    925,
+                    65,
                     1263,
-                    327
+                    322
                 ],
-                "crop_path": "/Users/gauravkumar/Desktop/Project/Rescue_Ai/output/crash2/person_crops/person_001.jpg",
+                "crop_path": "C:\\Users\\Lenovo\\Desktop\\SEC\\Rescue-AI\\RESCUE-AI\\output\\crash2\\person_crops\\person_001.jpg",
                 "image_quality": {
-                    "sharpness_score": 2387.81,
+                    "sharpness_score": 2390.43,
                     "is_blurry": false,
                     "wound_eligible": true
                 }
@@ -82,7 +82,7 @@
         "visually_injured_people": 1,
         "people_without_detected_wounds": 0,
         "total_wounds_detected": 1,
-        "overall_injury_score": 0.6584,
+        "overall_injury_score": 0.6578,
         "score_method": "maximum_adjusted_wound_confidence",
         "people": [
             {
@@ -95,18 +95,18 @@
                         "wound_id": 1,
                         "class_id": 0,
                         "class_name": "wound",
-                        "confidence": 0.6584,
+                        "confidence": 0.6578,
                         "bbox_crop_xyxy": [
-                            86.9,
-                            68.64,
-                            177.87,
-                            164.29
+                            84.21,
+                            50.17,
+                            175.76,
+                            171.17
                         ],
                         "bbox_original_xyxy": [
-                            1009.9,
-                            132.64,
-                            1100.87,
-                            228.29
+                            1009.21,
+                            115.17,
+                            1100.76,
+                            236.17
                         ]
                     }
                 ]
@@ -114,5 +114,5 @@
         ]
     },
     "status": "completed",
-    "generated_at": "2026-11-02T11:06:11.215776+05:30"
+    "generated_at": "2026-12-02T15:08:46.692104+05:30"
 }

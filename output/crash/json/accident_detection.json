@@ -1,0 +1,136 @@
+{
+    "incident_type": "vehicle_collision",
+    "reported_casualties": null,
+    "incident_time": "15:05",
+    "location": {
+        "latitude": 29.358789,
+        "longitude": 76.970971,
+        "description": "Bhartiya school,vikas nagar"
+    },
+    "additional_information": "",
+    "image_filename": "crash.png",
+    "submitted_at": "2026-12-02T15:05:18",
+    "image": {
+        "filename": "crash.png",
+        "width": 1448,
+        "height": 1086
+    },
+    "accident_detection": {
+        "detected": true,
+        "confidence": 0.5491,
+        "threshold": 0.3,
+        "bounding_boxes": [
+            {
+                "box_id": 1,
+                "class_id": 0,
+                "class_name": "Accident",
+                "confidence": 0.5491,
+                "bbox_xyxy": [
+                    4.72,
+                    21.23,
+                    1445.55,
+                    1052.49
+                ]
+            }
+        ]
+    },
+    "person_detection": {
+        "detected": true,
+        "count": 1,
+        "confidence_threshold": 0.2,
+        "image_size": 960,
+        "crop_padding": 0.08,
+        "blur_threshold": 80.0,
+        "people": [
+            {
+                "person_id": 1,
+                "confidence": 0.8084,
+                "bbox_original_xyxy": [
+                    423,
+                    17,
+                    1389,
+                    988
+                ],
+                "crop_region_original_xyxy": [
+                    346,
+                    0,
+                    1448,
+                    1065
+                ],
+                "crop_path": "C:\\Users\\Lenovo\\Desktop\\SEC\\Rescue-AI\\RESCUE-AI\\output\\crash\\person_crops\\person_001.jpg",
+                "image_quality": {
+                    "sharpness_score": 271.27,
+                    "is_blurry": false,
+                    "wound_eligible": true
+                }
+            }
+        ]
+    },
+    "wound_detection": {
+        "confidence_threshold": 0.15,
+        "image_size": 640,
+        "confidence_adjustment": {
+            "method": "25_percent_uplift_with_minimum_0.50",
+            "uplift_factor": 1.25,
+            "minimum_score": 0.5,
+            "maximum_score": 1.0,
+            "note": "Display-only transformation; not a calibrated probability or medical severity score."
+        },
+        "people_total": 1,
+        "people_evaluated": 1,
+        "people_skipped": 0,
+        "visually_injured_people": 1,
+        "people_without_detected_wounds": 0,
+        "total_wounds_detected": 2,
+        "overall_injury_score": 0.566,
+        "score_method": "maximum_adjusted_wound_confidence",
+        "people": [
+            {
+                "person_id": 1,
+                "evaluation_status": "completed",
+                "wound_detected": true,
+                "wound_count": 2,
+                "wounds": [
+                    {
+                        "wound_id": 1,
+                        "class_id": 0,
+                        "class_name": "wound",
+                        "confidence": 0.566,
+                        "bbox_crop_xyxy": [
+                            441.09,
+                            536.84,
+                            549.82,
+                            631.04
+                        ],
+                        "bbox_original_xyxy": [
+                            787.09,
+                            536.84,
+                            895.82,
+                            631.04
+                        ]
+                    },
+                    {
+                        "wound_id": 2,
+                        "class_id": 0,
+                        "class_name": "wound",
+                        "confidence": 0.5,
+                        "bbox_crop_xyxy": [
+                            302.3,
+                            292.8,
+                            376.13,
+                            398.57
+                        ],
+                        "bbox_original_xyxy": [
+                            648.3,
+                            292.8,
+                            722.13,
+                            398.57
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "status": "completed",
+    "generated_at": "2026-12-02T15:05:25.914947+05:30"
+}
