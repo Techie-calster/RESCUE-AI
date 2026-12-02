@@ -1,0 +1,74 @@
+{
+  "selected_family": "gradient_boosting",
+  "validation": {
+    "random_forest": {
+      "n_scenarios": 1500,
+      "priority_accuracy": 0.998,
+      "priority_macro_f1": 0.99835566191713,
+      "ambulance_exact_match": 0.9873333333333333,
+      "ambulance_jaccard": 0.9939619047619047,
+      "hospital_agreement": 0.9286666666666666,
+      "feasibility_rate": 1.0,
+      "decision_ms_mean": 21.337478490000056,
+      "decision_ms_p95": 30.49406754999886,
+      "coordinator": {
+        "mean_regret": 0.7907403333333332,
+        "p95_regret": 2.0128899999999197,
+        "optimal_rate": 0.9173333333333333,
+        "within_10pct_rate": 0.98
+      },
+      "nearest_unit_heuristic": {
+        "mean_regret": 45.0675014,
+        "p95_regret": 455.68813,
+        "optimal_rate": 0.6553333333333333,
+        "within_10pct_rate": 0.7573333333333333
+      }
+    },
+    "gradient_boosting": {
+      "n_scenarios": 1500,
+      "priority_accuracy": 0.9993333333333333,
+      "priority_macro_f1": 0.9994523320224075,
+      "ambulance_exact_match": 0.9953333333333333,
+      "ambulance_jaccard": 0.9981301587301586,
+      "hospital_agreement": 0.9426666666666667,
+      "feasibility_rate": 1.0,
+      "decision_ms_mean": 7.842433545999958,
+      "decision_ms_p95": 11.443927800003095,
+      "coordinator": {
+        "mean_regret": 0.4426279333333332,
+        "p95_regret": 0.470927499999998,
+        "optimal_rate": 0.938,
+        "within_10pct_rate": 0.9853333333333333
+      },
+      "nearest_unit_heuristic": {
+        "mean_regret": 45.0675014,
+        "p95_regret": 455.68813,
+        "optimal_rate": 0.6553333333333333,
+        "within_10pct_rate": 0.7573333333333333
+      }
+    }
+  },
+  "test": {
+    "n_scenarios": 1500,
+    "priority_accuracy": 1.0,
+    "priority_macro_f1": 1.0,
+    "ambulance_exact_match": 0.9893333333333333,
+    "ambulance_jaccard": 0.9958095238095238,
+    "hospital_agreement": 0.9393333333333334,
+    "feasibility_rate": 1.0,
+    "decision_ms_mean": 7.8054777313334025,
+    "decision_ms_p95": 11.18794230000475,
+    "coordinator": {
+      "mean_regret": 0.4113702333333332,
+      "p95_regret": 0.8498062500000078,
+      "optimal_rate": 0.9313333333333333,
+      "within_10pct_rate": 0.9853333333333333
+    },
+    "nearest_unit_heuristic": {
+      "mean_regret": 45.07565505,
+      "p95_regret": 458.77203000000003,
+      "optimal_rate": 0.6706666666666666,
+      "within_10pct_rate": 0.762
+    }
+  }
+}
