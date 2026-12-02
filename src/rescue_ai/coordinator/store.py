@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -61,6 +62,15 @@ CREATE TABLE IF NOT EXISTS plans (        -- exactly what each operation returne
 );
 CREATE INDEX IF NOT EXISTS plans_incident ON plans (incident_id, revision);
 """
+
+
+def default_db_path() -> str:
+    """Where incidents are stored: $RESCUE_AI_DB, else <repo>/data/rescue_ai.sqlite.
+
+    The API and the Streamlit app both use this, so they share incidents.
+    """
+    return os.environ.get("RESCUE_AI_DB") or str(
+        Path(__file__).resolve().parents[3] / "data" / "rescue_ai.sqlite")
 
 
 @dataclass(frozen=True)
@@ -155,6 +165,19 @@ class IncidentStore:
                 raise
             else:
                 self._conn.execute("COMMIT")
+
+    def clear(self) -> None:
+        """Delete every incident and plan (demo reset). Keeps the schema.
+
+        Other processes using the same file must be restarted afterwards: they
+        have already replayed entries that no longer exist.
+        """
+        with self.write_transaction() as tx:
+            for table in ("log", "plans"):
+                tx._conn.execute(f"DELETE FROM {table}")
+            tx._conn.execute("DELETE FROM sqlite_sequence")
+            tx._conn.execute("DELETE FROM meta WHERE key IN "
+                             "('model_fingerprint', 'world_fingerprint')")
 
     def close(self) -> None:
         with self._io:
@@ -303,6 +326,15 @@ class PersistentOperations:
         return self._write(
             "close", incident_id, lambda: {"incident_id": incident_id},
             lambda: self.center.close_incident(incident_id))
+
+    def reset(self) -> None:
+        """Forget every incident (demo reset) and start from the pristine world."""
+        with self._lock:
+            self.store.clear()
+            self.warnings = []
+            self.center = self._make_center(self.coordinator)
+            self.applied_seq = 0
+            self._check_fingerprints()
 
     # --------------------------------------------------------------------- reads
     def sync(self) -> None:
