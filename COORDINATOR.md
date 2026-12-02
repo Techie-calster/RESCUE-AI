@@ -21,6 +21,20 @@ Event ─> OperationsCenter ─> replan only affected incidents (priority order)
               └─ PersistentOperations ─> SQLite event log (replayed on startup)
 ```
 
+## Run everything with one command
+
+```bash
+streamlit run integration.py
+```
+
+Form -> vision -> Model 2 -> resource search -> coordinator -> dispatcher view (plan, map, each
+model's output, replanning controls, all incidents). The same flow without a browser, from a
+saved vision report:
+
+```bash
+python -m src.rescue_ai.coordinator.pipeline output/crash2/json/accident_detection.json --fire --traffic 0.5
+```
+
 ## Use it
 
 ```python
@@ -61,6 +75,8 @@ ops = PersistentOperations(IncidentStore("data/rescue_ai.sqlite"))
 
 | Task | Command |
 |---|---|
+| Whole project in the browser | `streamlit run integration.py` |
+| Saved report -> plan, no browser | `python -m src.rescue_ai.coordinator.pipeline <report.json>` |
 | Demo (decisions, search radius, split, replanning, several incidents) | `python -m src.rescue_ai.coordinator.demo` |
 | (Re)train + evaluate | `python -m src.rescue_ai.coordinator.train` |
 | API server | `python -m uvicorn src.rescue_ai.api:app --reload` |
@@ -153,4 +169,6 @@ is deterministic, so the same model + starting world + ordered events rebuild th
 * Reallocation is only ever applied to ambulances that are still in the plan; units are not tracked in motion, so ETAs are from their stored base location.
 * SQLite and event-log replay suit a prototype or one site: replay time grows with the log (no snapshots) and it is not a multi-machine database. Changing the model or sample data makes old logs replay differently (you are warned).
 * The learned ambulance/hospital scorers were trained on up to 16 ambulances and 7 hospitals; fleets far larger than that are untested.
+* The Streamlit app's form -> vision step is your existing code and needs `ultralytics`/PyTorch and the vision weights in `models/`. It was **not run end to end** while building the app (those were unavailable in the build environment); everything after vision was run on the real saved vision output of `crash2`, and the app itself was tested headlessly and booted on a real Streamlit server.
+* The form's "reported casualties" is shown next to what vision found (a mismatch is flagged), but it is not used to decide anything: a human confirms extra casualties through *More casualties found*.
 * Research prototype; not for real dispatch.

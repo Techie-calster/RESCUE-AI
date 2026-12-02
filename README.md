@@ -304,19 +304,37 @@ python -m pip install --upgrade pip
 python -m pip install -e . --group dev      # or: uv sync
 ```
 
-### 6. Run the Synthetic Map
+### 6. Run the Whole Project (one command)
+
+```bash
+streamlit run integration.py
+```
+
+The incident form opens in your browser. Fill it in, pick the location and upload an accident photo, then submit. The page then walks through every stage and shows what each produced:
+
+1. **Vision models** - accident, people and wounds found (with the annotated image).
+2. **Model 2** - severity and the ambulances / paramedic teams needed.
+3. **Resource search** - nearest ambulances and hospitals (search widens 5 -> 10 -> 15 km if needed).
+4. **Coordinator Agent** - the response plan: which ambulances, which hospital(s), actions, and anything a dispatcher should double-check.
+5. **Replanning** - a tab to simulate changes (ambulance breaks down, road blocked, hospital full, more casualties, fire) and watch the plan adapt.
+
+Sidebar: operator inputs (fire at the scene, road congestion) and a button to clear demo data. Incidents are saved to `data/rescue_ai.sqlite` (override with the `RESCUE_AI_DB` environment variable) and are shared with the API server, so both show the same incidents. The first photo is slow because the vision models load once.
+
+If the incident location is outside the demo map (central Delhi), the page asks you to pick an intersection instead of failing.
+
+### 7. Run the Synthetic Map
 
 ```bash
 python -m src.rescue_ai.synthetic_map
 ```
 
-### 7. Run the Route Agent
+### 8. Run the Route Agent
 
 ```bash
 python -m src.rescue_ai.route_agent
 ```
 
-### 8. Run the Resource Search Agent
+### 9. Run the Resource Search Agent
 
 ```bash
 python -m src.rescue_ai.resource_search_agent
@@ -463,7 +481,7 @@ python -m pytest tests -v
 
 Current local testing results:
 
-**156 tests passed successfully** (13 original + 143 for the coordinator, replanning, multi-incident operations, persistence and their API).
+**191 tests passed successfully** (13 original + 178 for the coordinator, replanning, multi-incident operations, persistence, the report pipeline, the API and the Streamlit app).
 
 The tests cover:
 
@@ -484,6 +502,7 @@ The tests cover:
 - GPS-to-map-node mapping and out-of-area rejection.
 - Replanning: dependency table, ambulance failure, hospital full, road blocked, casualty increase, fire.
 - Coordinator and incident API endpoints, including error cases.
+- Streamlit app (headless): form, dispatcher view, replanning controls, several incidents, outside-map handling, demo reset.
 - Search-radius expansion, patient splitting, multi-incident contention and reallocation (including a randomized invariant stress test), and SQLite persistence (restart, concurrent OS processes, rollback, fingerprint warnings).
 
 ---
