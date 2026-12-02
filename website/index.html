@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151b">
+  <meta name="description" content="RESCUE-AI is a multi-agent emergency response coordination research prototype.">
+  <title>RESCUE-AI — Intelligent Emergency Response</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/website/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="nav wrap">
+    <a class="brand" href="#home" aria-label="RESCUE-AI home"><span class="brand-mark">R<span>+</span></span><span>RESCUE<span class="brand-ai">.AI</span></span></a>
+    <nav class="nav-links"><a href="#mission">Our mission</a><a href="#agents">AI agents</a><a href="#workflow">How it works</a></nav>
+    <a class="nav-cta" href="#report">Explore the system <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MULTI-AGENT EMERGENCY RESPONSE</div>
+        <h1>When every<br>second <em>matters.</em></h1>
+        <p class="hero-lede">Turning accident information into coordinated action. RESCUE-AI brings vision models and intelligent agents together to support faster, more informed emergency response decisions.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#report">Discover the system <span>↗</span></a><a class="text-link" href="#agents">Meet the four agents <span>↓</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>V</span><span>S</span><span>R</span><span>C</span></div><div><strong>One coordinated workflow</strong><small>From incident report to response plan</small></div></div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1500&q=85" alt="Emergency response ambulance on the road">
+        <div class="image-shade"></div>
+        <div class="visual-tag"><span class="live-dot"></span> RESPONSE INTELLIGENCE</div>
+        <div class="visual-card">
+          <div class="visual-card-top"><span>THE RESCUE-AI PIPELINE</span><span class="mini-status">● ACTIVE FLOW</span></div>
+          <div class="pipeline-mini">
+            <div class="pipe-step"><b>01</b><span class="pipe-icon">◉</span><span>Vision</span></div><i>→</i>
+            <div class="pipe-step"><b>02</b><span class="pipe-icon">⌁</span><span>Severity</span></div><i>→</i>
+            <div class="pipe-step"><b>03</b><span class="pipe-icon">⌖</span><span>Resources</span></div><i>→</i>
+            <div class="pipe-step"><b>04</b><span class="pipe-icon">✳</span><span>Coordination</span></div>
+          </div>
+        </div>
+        <div class="floating-note"><span class="note-icon">✳</span><span><strong>Connected intelligence</strong><small>Four specialized agents. One response plan.</small></span></div>
+      </div>
+    </section>
+
+    <section class="metrics wrap" aria-label="Project principles">
+      <div><strong>01</strong><span>See the incident</span></div><div><strong>02</strong><span>Understand the need</span></div><div><strong>03</strong><span>Find suitable resources</span></div><div><strong>04</strong><span>Coordinate a response</span></div>
+    </section>
+
+    <section class="mission section wrap" id="mission">
+      <div class="section-kicker">01 / THE MISSION</div>
+      <div class="mission-grid"><h2>Technology that<br>connects the <em>response.</em></h2><div><p class="section-copy">An emergency is not a single problem. It is a chain of decisions that need to happen together. RESCUE-AI explores how specialized AI agents can turn a submitted accident report into a structured, prioritized response plan.</p><p class="muted-copy">The goal is to support emergency coordination—not replace emergency professionals or dispatch authorities.</p></div></div>
+      <div class="mission-image"><img src="https://images.unsplash.com/photo-1516575150278-77136aed6920?auto=format&fit=crop&w=1800&q=85" alt="Emergency medical team preparing to provide care"><div class="mission-image-caption"><span>FROM VISUAL EVIDENCE</span><b>TO COORDINATED DECISIONS</b></div></div>
+    </section>
+
+    <section class="agents-section" id="agents">
+      <div class="wrap section">
+        <div class="section-kicker">02 / THE INTELLIGENCE</div>
+        <div class="section-heading"><div><h2>Four agents.<br><em>One mission.</em></h2></div><p class="section-copy">Each agent has a focused responsibility. Together, they form the RESCUE-AI incident-to-response workflow.</p></div>
+        <div class="agent-grid">
+          <article class="agent-card"><div class="agent-top"><span>01 — PERCEPTION</span><span class="agent-symbol">◉</span></div><div class="agent-art art-vision"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Medical imaging displayed on a monitor"></div><h3>Vision Agent</h3><p>Analyses submitted accident images to detect accidents, people and visible wounds using computer vision models.</p><span class="agent-foot">YOLO · IMAGE ANALYSIS</span></article>
+          <article class="agent-card"><div class="agent-top"><span>02 — ASSESSMENT</span><span class="agent-symbol">⌁</span></div><div class="agent-art art-severity"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Medical professional reviewing patient information"></div><h3>Severity &amp; Resource Demand</h3><p>Model 2 assesses casualty and wound information to estimate incident severity and the support required.</p><span class="agent-foot">MODEL 2 · NEED ESTIMATION</span></article>
+          <article class="agent-card"><div class="agent-top"><span>03 — DISCOVERY</span><span class="agent-symbol">⌖</span></div><div class="agent-art art-resource"><img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80" alt="Ambulance and emergency medical response"></div><h3>Resource Search Agent</h3><p>Finds suitable demo ambulances and hospitals, then ranks candidates using estimated route travel time.</p><span class="agent-foot">RESOURCE FILTERING · ETA RANKING</span></article>
+          <article class="agent-card"><div class="agent-top"><span>04 — DECISION</span><span class="agent-symbol">✳</span></div><div class="agent-art art-coordinator"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Data dashboard for coordinated decisions"></div><h3>Coordinator Agent</h3><p>Combines severity and resource options to prioritize incidents, recommend assignments and adapt plans.</p><span class="agent-foot">PRIORITIZATION · REPLANNING</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow section wrap" id="workflow">
+      <div class="section-kicker">03 / THE WORKFLOW</div>
+      <div class="section-heading"><div><h2>From report<br>to <em>response.</em></h2></div><p class="section-copy">A connected sequence that transforms an incident submission into a coordinated operational view.</p></div>
+      <div class="workflow-line">
+        <div class="workflow-item"><span class="workflow-num">01</span><div><h3>Report</h3><p>Submit incident details, location and an accident image.</p></div></div>
+        <div class="workflow-item"><span class="workflow-num">02</span><div><h3>Analyse</h3><p>Vision detects people and visible wounds; Model 2 assesses severity.</p></div></div>
+        <div class="workflow-item"><span class="workflow-num">03</span><div><h3>Discover</h3><p>Search available demo resources and calculate routes on a synthetic road map.</p></div></div>
+        <div class="workflow-item"><span class="workflow-num">04</span><div><h3>Coordinate</h3><p>Generate a prioritized plan and demonstrate replanning as conditions change.</p></div></div>
+      </div>
+    </section>
+
+    <section class="report-section" id="report">
+      <div class="wrap report-panel">
+        <div><div class="section-kicker">04 / EXPERIENCE THE SYSTEM</div><h2>See how the agents<br>work <em>together.</em></h2><p>Open the RESCUE-AI incident reporting interface to explore the prototype workflow, from image analysis to the dispatcher view.</p><div class="prototype-note">RESEARCH PROTOTYPE · NOT A LIVE EMERGENCY SERVICE</div></div>
+        <div class="report-action"><div class="report-orbit"><span>R<span>+</span></span></div><button class="button button-primary report-button" id="report-button">Report an Accident <span>↗</span></button><p id="launch-status" role="status">Opens the local Streamlit reporting interface in a new tab.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">R<span>+</span></span><span>RESCUE<span class="brand-ai">.AI</span></span></a><p>Intelligent coordination for a more responsive tomorrow.</p><span>BUILT AS A RESEARCH PROTOTYPE</span></footer>
+  <script src="/website/script.js"></script>
+</body>
+</html>
